@@ -1,5 +1,3 @@
-export const instant = false;
-
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -9,7 +7,6 @@ export default function AdminStudentsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Fetch users and filter for students
     fetch("/api/users")
       .then((res) => res.json())
       .then((data) => {
