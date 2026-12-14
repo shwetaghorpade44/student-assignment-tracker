@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useState, use } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter, useParams } from "next/navigation";
 
-export default function EvaluateSubmission({ params }: { params: Promise<{ id: string }> }) {
+export default function EvaluateSubmission() {
   const router = useRouter();
-  
-  // Next.js 15/16 requires unwrapping params using React.use() in client components
-  const { id } = use(params);
+  const params = useParams();
+  const id = params?.id as string;
 
   const [submission, setSubmission] = useState<any>(null);
   const [marks, setMarks] = useState<string>("");
@@ -57,7 +56,6 @@ export default function EvaluateSubmission({ params }: { params: Promise<{ id: s
         }),
       });
 
-      // SAFE PARSING: If the server crashes, it returns HTML instead of JSON.
       const text = await res.text();
       let data;
       try {
@@ -69,7 +67,6 @@ export default function EvaluateSubmission({ params }: { params: Promise<{ id: s
       if (!res.ok) {
         setError(data.error || "Failed to save evaluation");
       } else {
-        // Success!
         router.push("/teacher");
         router.refresh();
       }
