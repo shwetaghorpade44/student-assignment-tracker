@@ -9,11 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Student Assignment & Performance Tracker",
-    template: "%s · Student Tracker",
-  },
-  description: "A unified platform for administrators, teachers, and students to manage assignments, submissions, evaluations, and academic performance.",
+  title: "Student Tracker",
+  description: "Student Assignment & Performance Tracker",
 };
 
 export default function RootLayout({

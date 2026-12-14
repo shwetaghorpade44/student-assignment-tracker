@@ -18,8 +18,11 @@ export default function TeacherDashboard() {
         fetch("/api/submissions")
       ]);
 
+      // EXTRACT THE EXACT ERROR MESSAGE
       if (!assignRes.ok || !subRes.ok) {
-        throw new Error("Server returned an error. Check terminal.");
+        const errData1 = !assignRes.ok ? await assignRes.json() : null;
+        const errData2 = !subRes.ok ? await subRes.json() : null;
+        throw new Error(errData1?.error || errData2?.error || "Unknown server error");
       }
 
       const assignData = await assignRes.json();
@@ -29,7 +32,7 @@ export default function TeacherDashboard() {
       setSubmissions(Array.isArray(subData) ? subData : []);
     } catch (error: any) {
       console.error("Dashboard Error:", error);
-      setErrorMsg(error.message || "An unexpected error occurred.");
+      setErrorMsg(error.message);
     } finally {
       setLoading(false);
     }
@@ -71,8 +74,7 @@ export default function TeacherDashboard() {
 
         {errorMsg && (
           <div className="bg-red-50 text-red-600 p-4 rounded-xl mb-6 border border-red-200">
-            <strong>Error:</strong> {errorMsg} <br/>
-            <span className="text-sm">If this says "Server returned an error", check your VS Code terminal for the exact database error.</span>
+            <strong>Exact Error:</strong> {errorMsg}
           </div>
         )}
 

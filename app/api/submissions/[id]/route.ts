@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Submission from "@/models/Submission";
 import Assignment from "@/models/Assignment";
+import User from "@/models/User"; 
 import { getSession } from "@/lib/auth";
 
-// GET: Fetch a single submission
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSession();
@@ -24,7 +24,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
 }
 
-// PUT: Evaluate a submission
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getSession();
@@ -40,7 +39,6 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const submission = await Submission.findById(id);
     if (!submission) return NextResponse.json({ error: "Submission not found" }, { status: 404 });
 
-    // Find the assignment to check total marks
     const assignment = await Assignment.findById(submission.assignmentId);
     if (!assignment) return NextResponse.json({ error: "Assignment not found" }, { status: 404 });
 
@@ -56,7 +54,6 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
     return NextResponse.json(submission);
   } catch (error: any) {
-    console.error("PUT Evaluation Error:", error);
-    return NextResponse.json({ error: error.message || "Failed to save evaluation" }, { status: 500 });
+    return NextResponse.json({ error: error.message || "Failed to save" }, { status: 500 });
   }
 }

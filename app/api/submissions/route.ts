@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import Submission from "@/models/Submission";
+import Assignment from "@/models/Assignment"; 
+import User from "@/models/User";             
 import { getSession } from "@/lib/auth";
 
 export async function GET(req: Request) {
@@ -9,16 +11,9 @@ export async function GET(req: Request) {
     if (!session) return NextResponse.json({ error: "No session found" }, { status: 401 });
 
     await connectDB();
-    const { searchParams } = new URL(req.url);
-    const assignmentId = searchParams.get("assignmentId");
-
+    
     let query: any = {};
-    if (session.role === "student") {
-      query.studentId = session.userId;
-    }
-    if (assignmentId) {
-      query.assignmentId = assignmentId;
-    }
+    if (session.role === "student") query.studentId = session.userId;
 
     const submissions = await Submission.find(query)
       .populate("studentId", "name email")
