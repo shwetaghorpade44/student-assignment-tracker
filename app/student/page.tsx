@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -21,7 +23,7 @@ export default function StudentDashboard() {
   return (
     <div className="min-h-screen bg-slate-100 p-8">
       <div className="max-w-6xl mx-auto">
-        <header className="flex justify-between items-center mb-8 bg-white p-6 rounded-2xl shadow-sm">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white p-6 rounded-2xl shadow-sm">
           <div>
             <h1 className="text-2xl font-bold text-navy-900">Student Dashboard</h1>
             <p className="text-slate-500">View and submit your assignments.</p>

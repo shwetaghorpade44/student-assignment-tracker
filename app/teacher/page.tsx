@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -18,7 +20,6 @@ export default function TeacherDashboard() {
         fetch("/api/submissions")
       ]);
 
-      // EXTRACT THE EXACT ERROR MESSAGE
       if (!assignRes.ok || !subRes.ok) {
         const errData1 = !assignRes.ok ? await assignRes.json() : null;
         const errData2 = !subRes.ok ? await subRes.json() : null;
