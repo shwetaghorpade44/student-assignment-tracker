@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 
-export default function EvaluateSubmission() {
+// Inner component with the actual logic
+function EvaluationForm() {
   const router = useRouter();
   const params = useParams();
   const id = params?.id as string;
@@ -144,5 +145,14 @@ export default function EvaluateSubmission() {
         </form>
       </div>
     </div>
+  );
+}
+
+// Outer component with Suspense wrapper
+export default function EvaluateSubmissionPage() {
+  return (
+    <Suspense fallback={<div className="text-center mt-20 text-slate-500 font-medium">Loading form...</div>}>
+      <EvaluationForm />
+    </Suspense>
   );
 }
